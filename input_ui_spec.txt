@@ -1,0 +1,328 @@
+# Travel Review Website - UI Specification
+
+## Project Overview
+Build a modern, responsive travel review platform where users can browse destinations, read reviews, and submit their own travel experiences.
+
+---
+
+## Technical Stack
+- **Frontend Framework**: React 18+ with TypeScript
+- **Styling**: Tailwind CSS
+- **Package Manager**: pnpm
+- **Build Tool**: Vite
+- **Component Library**: Your choice (Shadcn/ui, Headless UI, or custom)
+
+---
+
+## Core Features & Requirements
+
+### 1. Homepage / Discover Page
+**Route**: `/`
+
+**Layout**:
+- Header with logo and navigation
+- Hero section with featured destinations
+- "Popular Destinations" section (grid of 6-8 destinations)
+- "Categories" section (pills/tags: Beaches, Mountains, Cities, Adventure, Culture, Food, etc.)
+- "Recently Reviewed" section (list of latest reviews)
+
+**Components Needed**:
+- `Header.tsx` - Site navigation
+- `Hero.tsx` - Featured content banner
+- `DestinationCard.tsx` - Reusable destination card component
+- `CategoryPill.tsx` - Category filter button
+- `DestinationList.tsx` - List/grid container
+
+**Data Structure** (Mock):
+```typescript
+interface Destination {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  coverImage: string;
+  category: string[];
+  reviewCount: number;
+  averageRating: number;
+}
+```
+
+---
+
+### 2. Destination Detail Page
+**Route**: `/destination/:id`
+
+**Layout**:
+- Destination header (cover image, name, location, add review button)
+- Stats (review count, average rating)
+- About section (description)
+- Reviews list (sortable by date/rating)
+- Each review shows:
+  - Reviewer name
+  - Rating
+  - Date
+  - Review text
+
+**Components Needed**:
+- `DestinationHeader.tsx`
+- `ReviewItem.tsx`
+- `AddReviewButton.tsx`
+
+**Data Structure**:
+```typescript
+interface Review {
+  id: string;
+  destinationId: string;
+  reviewerName: string;
+  rating: number;
+  date: string;
+  comment: string;
+}
+```
+
+---
+
+### 3. Global Features
+**Search Page**
+**Route**: `/search`
+
+**Layout**:
+- Search input (with debounce)
+- Filter options:
+  - By category
+  - By rating
+  - By region
+- Results display (grid of DestinationCards)
+- "No results" state
+
+**Components Needed**:
+- `SearchBar.tsx`
+- `FilterPanel.tsx`
+- `SearchResults.tsx`
+
+**Functionality**:
+- Real-time search (client-side filtering from mock data)
+- Multi-filter support
+- Sort by: Relevance, Rating, Recent
+
+---
+
+### 4. My Reviews / Profile Page
+**Route**: `/profile`
+
+**Layout**:
+- Tabs: "My Reviews" | "Favorites"
+- List/grid of user reviews or favorite destinations
+- Empty state if no reviews/favorites
+
+**Components Needed**:
+- `ProfileTabs.tsx`
+- `EmptyState.tsx`
+
+**Local Storage**:
+- Save user favorites
+- Save submitted reviews
+
+---
+
+### 5. Category Page
+**Route**: `/category/:categoryName`
+
+**Layout**:
+- Category title & description
+- Filter/sort options
+- Grid of destinations in that category
+
+**Components Needed**:
+- Reuse `DestinationCard.tsx` and `DestinationList.tsx`
+
+---
+
+## Responsive Design Requirements
+
+### Mobile (< 768px)
+- Single column layout
+- Hamburger menu for navigation
+- Touch-friendly buttons (min 44px)
+
+### Tablet (768px - 1024px)
+- 2-column grid for destinations
+- Collapsible sidebar
+
+### Desktop (> 1024px)
+- 3-4 column grid
+- Full navigation visible
+
+---
+
+## Accessibility Requirements
+
+1. **Keyboard Navigation**:
+   - All interactive elements accessible via Tab
+   - Submit reviews with Enter key
+
+2. **ARIA Labels**:
+   - `aria-label` on all icon buttons
+   - `role="navigation"` on nav
+   - `role="main"` on main content
+   - `aria-live` for notifications
+
+3. **Color Contrast**:
+   - WCAG AA compliant (4.5:1 for normal text)
+
+4. **Focus States**:
+   - Visible focus indicators on all interactive elements
+
+---
+
+## Mock Data Requirements
+
+Create at least:
+- **12 destinations** across different categories
+- **5-10 reviews per destination**
+- Realistic data (names, descriptions, ratings)
+- Placeholder images (use picsum.photos or similar)
+
+Sample categories: Beaches, Mountains, Cities, Adventure, Culture, Food, Historical, Nature
+
+---
+
+## State Management
+
+Use **React Context API** for:
+- User profile and reviews
+- Favorites
+
+Or use **Zustand** if preferred.
+
+---
+
+## Routing
+
+Use **React Router v6**:
+- `/` - Homepage
+- `/destination/:id` - Destination detail
+- `/search` - Search page
+- `/profile` - User profile and reviews
+- `/category/:name` - Category page
+
+---
+
+## TypeScript Requirements
+
+1. **Strict Mode**: Enable in `tsconfig.json`
+2. **Type All Components**: Props interfaces for every component
+3. **Type All State**: No implicit `any`
+4. **Utility Types**: Use `Partial`, `Pick`, `Omit` where appropriate
+5. **Enums**: For categories, rating scales, etc.
+
+---
+
+## Tailwind Configuration
+
+Customize `tailwind.config.js`:
+- Brand colors (primary, secondary, accent)
+- Custom font (e.g., Inter, Poppins)
+- Custom breakpoints if needed
+- Animation for buttons and loading states
+
+---
+
+## Performance Optimizations
+
+1. **Lazy Loading**:
+   - Route-based code splitting
+   - Lazy load images
+
+2. **Memoization**:
+   - Use `React.memo` for DestinationCard
+   - Use `useMemo` for filtered/sorted lists
+
+3. **Virtualization**:
+   - Optional: use `react-window` for long review lists
+
+---
+
+## Additional Features (Nice to Have)
+
+- [ ] Dark mode toggle
+- [ ] Share destination/review button
+- [ ] Upload photos with reviews
+- [ ] Sort reviews by helpfulness
+- [ ] Travel itineraries or tips
+
+---
+
+## File Structure Expected
+
+```
+travel-review-app/
+├── public/
+│   └── vite.svg
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx
+│   │   ├── Hero.tsx
+│   │   ├── DestinationCard.tsx
+│   │   ├── ReviewItem.tsx
+│   │   ├── SearchBar.tsx
+│   │   ├── FilterPanel.tsx
+│   │   ├── CategoryPill.tsx
+│   │   ├── AddReviewButton.tsx
+│   │   └── EmptyState.tsx
+│   ├── pages/
+│   │   ├── HomePage.tsx
+│   │   ├── DestinationDetailPage.tsx
+│   │   ├── SearchPage.tsx
+│   │   ├── ProfilePage.tsx
+│   │   └── CategoryPage.tsx
+│   ├── hooks/
+│   │   ├── useLocalStorage.ts
+│   │   └── useDebounce.ts
+│   ├── context/
+│   │   └── ProfileContext.tsx
+│   ├── types/
+│   │   └── index.ts
+│   ├── data/
+│   │   └── mockDestinations.ts
+│   ├── utils/
+│   │   ├── formatDate.ts
+│   │   └── calculateAverageRating.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tailwind.config.js
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+## Success Criteria
+
+The application is considered complete when:
+
+1. ✅ All pages render without errors
+2. ✅ Routing works correctly
+3. ✅ Reviews can be submitted and displayed
+4. ✅ Search functionality works
+5. ✅ Favorite features work (with localStorage)
+6. ✅ Responsive on mobile/tablet/desktop
+7. ✅ TypeScript compiles with no errors in strict mode
+8. ✅ Tailwind classes are properly applied
+9. ✅ Basic accessibility features implemented
+10. ✅ Project builds successfully with `pnpm build`
+
+---
+
+## Notes
+
+- Use placeholder images via https://picsum.photos/
+- Focus on UI/UX quality and code organization
+- Make it look modern and professional
+- Add loading states and error handling
+- Include README with setup instructions
+
