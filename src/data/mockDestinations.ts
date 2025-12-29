@@ -1,0 +1,197 @@
+import { Category, Destination, Region, Review } from '../types';
+import { calculateAverageRating } from '../utils/calculateAverageRating';
+
+export const reviews: Review[] = [
+  { id: 'r-coral-1', destinationId: 'coral-bay', reviewerName: 'Ava Chen', rating: 5, date: '2024-04-02', comment: 'Crystal clear water with healthy coral and respectful local guides.' },
+  { id: 'r-coral-2', destinationId: 'coral-bay', reviewerName: 'Leo Martinez', rating: 4, date: '2024-03-18', comment: 'Loved the eco-briefing before snorkeling. Bring reef-safe sunscreen!' },
+  { id: 'r-coral-3', destinationId: 'coral-bay', reviewerName: 'Priya Singh', rating: 5, date: '2024-02-09', comment: 'Community-led marine walk was inspiring. Plenty of fish sightings.' },
+  { id: 'r-coral-4', destinationId: 'coral-bay', reviewerName: 'Mason Clark', rating: 4, date: '2024-01-21', comment: 'Gentle currents, good for families. Night sky over the bay is stunning.' },
+  { id: 'r-coral-5', destinationId: 'coral-bay', reviewerName: 'Sara Iqbal', rating: 5, date: '2023-12-12', comment: 'Saw turtles and no plastic waste around. Locals prioritize conservation.' },
+
+  { id: 'r-sierra-1', destinationId: 'sierra-verde', reviewerName: 'Jonas Berg', rating: 5, date: '2024-05-11', comment: 'Clean trails with boardwalks to protect moss beds. Epic sunrise.' },
+  { id: 'r-sierra-2', destinationId: 'sierra-verde', reviewerName: 'Nina Patel', rating: 4, date: '2024-04-19', comment: 'Ranger tips on wildlife safety were helpful. Bring layers.' },
+  { id: 'r-sierra-3', destinationId: 'sierra-verde', reviewerName: 'Carlos Rivera', rating: 5, date: '2024-03-03', comment: 'Plenty of refill stations. Saw condors soaring above the ridge.' },
+  { id: 'r-sierra-4', destinationId: 'sierra-verde', reviewerName: 'Emma Johansson', rating: 4, date: '2024-02-14', comment: 'Switchbacks are steep but rewarding. Good signage about leave-no-trace.' },
+  { id: 'r-sierra-5', destinationId: 'sierra-verde', reviewerName: 'Will Harper', rating: 5, date: '2024-01-06', comment: 'Snow-dusted peaks and zero litter. Trail volunteers were kind.' },
+
+  { id: 'r-harbor-1', destinationId: 'old-harbor', reviewerName: 'Lucie Moreau', rating: 4, date: '2024-05-02', comment: 'Car-free old town with excellent public transit. Rich heritage.' },
+  { id: 'r-harbor-2', destinationId: 'old-harbor', reviewerName: 'Mateo Rossi', rating: 5, date: '2024-04-08', comment: 'Local guides highlight restoration projects. Great waterfront paths.' },
+  { id: 'r-harbor-3', destinationId: 'old-harbor', reviewerName: 'Hana Kim', rating: 4, date: '2024-03-22', comment: 'Plenty of plant-based dining options and refill taps.' },
+  { id: 'r-harbor-4', destinationId: 'old-harbor', reviewerName: 'Sophia Nguyen', rating: 4, date: '2024-02-27', comment: 'Charming architecture and bike rentals everywhere.' },
+  { id: 'r-harbor-5', destinationId: 'old-harbor', reviewerName: 'David Allen', rating: 5, date: '2024-01-18', comment: 'Harbor cleanup stories are inspiring. Sunset over the bay is unreal.' },
+
+  { id: 'r-rainforest-1', destinationId: 'emerald-rainforest', reviewerName: 'Isabella Silva', rating: 5, date: '2024-05-20', comment: 'Guided by locals who explained reforestation work. Misty mornings are magical.' },
+  { id: 'r-rainforest-2', destinationId: 'emerald-rainforest', reviewerName: 'Noah Brooks', rating: 4, date: '2024-04-04', comment: 'Boardwalks protect the understory. Bring waterproof boots.' },
+  { id: 'r-rainforest-3', destinationId: 'emerald-rainforest', reviewerName: 'Chloe Zhang', rating: 5, date: '2024-03-12', comment: 'Birdsong everywhere. Loved the zero-waste lunch stop.' },
+  { id: 'r-rainforest-4', destinationId: 'emerald-rainforest', reviewerName: 'Marco Diaz', rating: 4, date: '2024-02-05', comment: 'Mosquitoes are intense—pack repellent. Guides were attentive.' },
+  { id: 'r-rainforest-5', destinationId: 'emerald-rainforest', reviewerName: 'Ella Thompson', rating: 5, date: '2024-01-15', comment: 'Night walk revealed bioluminescent fungi. Profits support park rangers.' },
+
+  { id: 'r-savanna-1', destinationId: 'savanna-horizon', reviewerName: 'Amir Hassan', rating: 4, date: '2024-05-05', comment: 'Low-impact safari with strict wildlife distance rules. Amazing guides.' },
+  { id: 'r-savanna-2', destinationId: 'savanna-horizon', reviewerName: 'Grace Miller', rating: 5, date: '2024-04-14', comment: 'Solar-powered camp and no single-use plastics. Sunrise game drive wowed.' },
+  { id: 'r-savanna-3', destinationId: 'savanna-horizon', reviewerName: 'Kei Tanaka', rating: 4, date: '2024-03-19', comment: 'Community-owned conservancy. Learned about anti-poaching work.' },
+  { id: 'r-savanna-4', destinationId: 'savanna-horizon', reviewerName: 'Olivia Scott', rating: 5, date: '2024-02-10', comment: 'Evening talks on ecology were engaging. Respectful animal viewing.' },
+  { id: 'r-savanna-5', destinationId: 'savanna-horizon', reviewerName: 'Samir Patel', rating: 4, date: '2024-01-09', comment: 'Composting toilets and filtered water points. Great birding.' },
+
+  { id: 'r-fjord-1', destinationId: 'nordic-fjord', reviewerName: 'Maja Nilsen', rating: 5, date: '2024-05-09', comment: 'Electric ferries keep the fjord calm. Glacier views are pristine.' },
+  { id: 'r-fjord-2', destinationId: 'nordic-fjord', reviewerName: 'Ben Carter', rating: 4, date: '2024-04-03', comment: 'Sturdy boardwalks, clear maps, and recycling everywhere.' },
+  { id: 'r-fjord-3', destinationId: 'nordic-fjord', reviewerName: 'Sofia Romero', rating: 5, date: '2024-03-28', comment: 'Kayaked quietly alongside seals. Respectful distance enforced.' },
+  { id: 'r-fjord-4', destinationId: 'nordic-fjord', reviewerName: 'Henry Walsh', rating: 4, date: '2024-02-22', comment: 'Cold winds—pack layers. Loved the interpretive center on climate.' },
+  { id: 'r-fjord-5', destinationId: 'nordic-fjord', reviewerName: 'Freya Hansen', rating: 5, date: '2024-01-25', comment: 'Minimalist lodges use geothermal heat. Quiet and restorative.' },
+
+  { id: 'r-dunes-1', destinationId: 'golden-dunes', reviewerName: 'Layla Brown', rating: 4, date: '2024-05-13', comment: 'Guided dune walks with no vehicles allowed—protected habitats.' },
+  { id: 'r-dunes-2', destinationId: 'golden-dunes', reviewerName: 'Ethan Clark', rating: 5, date: '2024-04-21', comment: 'Stargazing is unreal. Solar-lit pathways felt safe.' },
+  { id: 'r-dunes-3', destinationId: 'golden-dunes', reviewerName: 'Miriam Cohen', rating: 4, date: '2024-03-15', comment: 'Cultural storytelling around the fire was moving.' },
+  { id: 'r-dunes-4', destinationId: 'golden-dunes', reviewerName: 'Tariq Al-Masri', rating: 4, date: '2024-02-11', comment: 'Bring a scarf for the wind. Loved the native plant nursery visit.' },
+  { id: 'r-dunes-5', destinationId: 'golden-dunes', reviewerName: 'Noura Said', rating: 5, date: '2024-01-05', comment: 'Camel-free and 4x4-free zone keeps dunes healthy. Quiet bliss.' },
+
+  { id: 'r-lantern-1', destinationId: 'lotus-lantern', reviewerName: 'Jiho Park', rating: 4, date: '2024-05-17', comment: 'Lantern river parade uses biodegradable materials. Beautiful night walk.' },
+  { id: 'r-lantern-2', destinationId: 'lotus-lantern', reviewerName: 'Aisha Rahman', rating: 5, date: '2024-04-12', comment: 'Historic alleys lit softly; no cars allowed inside the old quarter.' },
+  { id: 'r-lantern-3', destinationId: 'lotus-lantern', reviewerName: 'Lucas Meyer', rating: 4, date: '2024-03-06', comment: 'Plenty of vegan street food. Calm riverside cycling.' },
+  { id: 'r-lantern-4', destinationId: 'lotus-lantern', reviewerName: 'Harper James', rating: 5, date: '2024-02-20', comment: 'Craft workshops support artisans. Night markets are clean and lively.' },
+  { id: 'r-lantern-5', destinationId: 'lotus-lantern', reviewerName: 'Mei Lin', rating: 4, date: '2024-01-28', comment: 'River water looks cleaner thanks to upstream wetlands.' },
+
+  { id: 'r-glacier-1', destinationId: 'aurora-glacier', reviewerName: 'Oliver White', rating: 5, date: '2024-05-23', comment: 'Saw auroras over the ice. Guides speak about glacier retreat openly.' },
+  { id: 'r-glacier-2', destinationId: 'aurora-glacier', reviewerName: 'Sienna Brooks', rating: 5, date: '2024-04-30', comment: 'Crampons provided; small group sizes reduce impact.' },
+  { id: 'r-glacier-3', destinationId: 'aurora-glacier', reviewerName: 'Noel Okafor', rating: 4, date: '2024-03-24', comment: 'Windy ridges but stunning blue ice caves.' },
+  { id: 'r-glacier-4', destinationId: 'aurora-glacier', reviewerName: 'Greta Hoff', rating: 5, date: '2024-02-16', comment: 'Electric shuttle from town; interpretive signs are great.' },
+  { id: 'r-glacier-5', destinationId: 'aurora-glacier', reviewerName: 'Yara Haddad', rating: 4, date: '2024-01-11', comment: 'Eco-lodge is cozy and energy-efficient.' },
+
+  { id: 'r-cliffs-1', destinationId: 'cascading-cliffs', reviewerName: 'Liam O’Connor', rating: 4, date: '2024-05-27', comment: 'Mist trail is misty indeed—boardwalks keep feet dry and moss safe.' },
+  { id: 'r-cliffs-2', destinationId: 'cascading-cliffs', reviewerName: 'Marta Sousa', rating: 5, date: '2024-04-15', comment: 'Hydration stations everywhere. Ranger talks about watershed health.' },
+  { id: 'r-cliffs-3', destinationId: 'cascading-cliffs', reviewerName: 'Diego Alvarez', rating: 4, date: '2024-03-30', comment: 'Family-friendly loop with great overlooks. Crowds managed well.' },
+  { id: 'r-cliffs-4', destinationId: 'cascading-cliffs', reviewerName: 'Abby Lewis', rating: 5, date: '2024-02-08', comment: 'Sound of falls is soothing. Shuttle reduces parking impact.' },
+  { id: 'r-cliffs-5', destinationId: 'cascading-cliffs', reviewerName: 'Ravi Kumar', rating: 4, date: '2024-01-03', comment: 'Eco-education center is insightful. Moderate difficulty.' },
+
+  { id: 'r-market-1', destinationId: 'spice-market', reviewerName: 'Fatima Noor', rating: 4, date: '2024-05-01', comment: 'Zero-waste cooking classes were a highlight.' },
+  { id: 'r-market-2', destinationId: 'spice-market', reviewerName: 'Elias Haddad', rating: 4, date: '2024-04-06', comment: 'Vibrant spices and fair-trade shops. Bike lanes everywhere.' },
+  { id: 'r-market-3', destinationId: 'spice-market', reviewerName: 'Nora Ali', rating: 5, date: '2024-03-10', comment: 'Water refill kiosks and compost bins well placed.' },
+  { id: 'r-market-4', destinationId: 'spice-market', reviewerName: 'Callum Wright', rating: 4, date: '2024-02-18', comment: 'Street musicians are solar-powered! Friendly locals.' },
+  { id: 'r-market-5', destinationId: 'spice-market', reviewerName: 'Sara Rahim', rating: 5, date: '2024-01-08', comment: 'Night market lighting is efficient and soft on the eyes.' },
+
+  { id: 'r-turtle-1', destinationId: 'turtle-isles', reviewerName: 'Noelani Kea', rating: 5, date: '2024-05-16', comment: 'Turtle patrol volunteers share great stories. No plastic straws in sight.' },
+  { id: 'r-turtle-2', destinationId: 'turtle-isles', reviewerName: 'Kai Morgan', rating: 4, date: '2024-04-02', comment: 'Beach cleanups scheduled weekly; easy to join.' },
+  { id: 'r-turtle-3', destinationId: 'turtle-isles', reviewerName: 'Holly Price', rating: 5, date: '2024-03-18', comment: 'Sunrise paddle felt sacred. Reef safe sunscreen required.' },
+  { id: 'r-turtle-4', destinationId: 'turtle-isles', reviewerName: 'Isla Green', rating: 4, date: '2024-02-24', comment: 'Mangrove boardwalk is serene. Bring a hat and water.' },
+  { id: 'r-turtle-5', destinationId: 'turtle-isles', reviewerName: 'Theo Walsh', rating: 5, date: '2024-01-14', comment: 'Night sky is dark-sky certified. Conservation fee well explained.' },
+];
+
+const baseDestinations: Omit<Destination, 'reviewCount' | 'averageRating'>[] = [
+  {
+    id: 'coral-bay',
+    name: 'Coral Bay Reef Sanctuary',
+    location: 'Western Australia',
+    region: Region.Oceania,
+    description: 'Community-managed reef lagoon with gentle snorkeling trails and citizen science programs.',
+    coverImage: 'https://picsum.photos/seed/coralbay/900/600',
+    category: [Category.Beaches, Category.Nature, Category.Adventure],
+  },
+  {
+    id: 'sierra-verde',
+    name: 'Sierra Verde Peaks',
+    location: 'Colorado, USA',
+    region: Region.NorthAmerica,
+    description: 'High alpine ridge with leave-no-trace routes, guided sunrise hikes, and protected wetlands.',
+    coverImage: 'https://picsum.photos/seed/sierraverde/900/600',
+    category: [Category.Mountains, Category.Adventure, Category.Nature],
+  },
+  {
+    id: 'old-harbor',
+    name: 'Old Harbor City',
+    location: 'Lisbon, Portugal',
+    region: Region.Europe,
+    description: 'Car-free waterfront district celebrating history, cycling culture, and slow food markets.',
+    coverImage: 'https://picsum.photos/seed/oldharbor/900/600',
+    category: [Category.Cities, Category.Culture, Category.Food, Category.Historical],
+  },
+  {
+    id: 'emerald-rainforest',
+    name: 'Emerald Rainforest Reserve',
+    location: 'Amazonas, Brazil',
+    region: Region.SouthAmerica,
+    description: 'Lush canopy walks, restoration projects, and river routes led by local guardians.',
+    coverImage: 'https://picsum.photos/seed/emeraldrain/900/600',
+    category: [Category.Nature, Category.Adventure],
+  },
+  {
+    id: 'savanna-horizon',
+    name: 'Savanna Horizon Conservancy',
+    location: 'Kenya',
+    region: Region.Africa,
+    description: 'Community-owned savanna with low-impact safaris, birding towers, and cultural evenings.',
+    coverImage: 'https://picsum.photos/seed/savannah/900/600',
+    category: [Category.Nature, Category.Adventure, Category.Culture],
+  },
+  {
+    id: 'nordic-fjord',
+    name: 'Nordic Fjord Trail',
+    location: 'Norway',
+    region: Region.Europe,
+    description: 'Silent fjord routes with electric ferries, glacier viewpoints, and geothermal lodges.',
+    coverImage: 'https://picsum.photos/seed/fjordtrail/900/600',
+    category: [Category.Mountains, Category.Nature, Category.Adventure],
+  },
+  {
+    id: 'golden-dunes',
+    name: 'Golden Dunes Coast',
+    location: 'Morocco',
+    region: Region.Africa,
+    description: 'Protected dune sea with guided footpaths, stargazing camps, and indigenous plant tours.',
+    coverImage: 'https://picsum.photos/seed/goldendunes/900/600',
+    category: [Category.Beaches, Category.Culture, Category.Adventure],
+  },
+  {
+    id: 'lotus-lantern',
+    name: 'Lotus Lantern Town',
+    location: 'Hoi An, Vietnam',
+    region: Region.Asia,
+    description: 'Lantern-lit historic quarter with riverside cycling, artisan workshops, and slow food.',
+    coverImage: 'https://picsum.photos/seed/lotuslantern/900/600',
+    category: [Category.Cities, Category.Culture, Category.Food, Category.Historical],
+  },
+  {
+    id: 'aurora-glacier',
+    name: 'Aurora Glacier Park',
+    location: 'Iceland',
+    region: Region.Europe,
+    description: 'Glacier hikes paired with aurora viewing, electric shuttles, and climate exhibits.',
+    coverImage: 'https://picsum.photos/seed/auroraglacier/900/600',
+    category: [Category.Mountains, Category.Nature, Category.Adventure],
+  },
+  {
+    id: 'cascading-cliffs',
+    name: 'Cascading Cliffs Reserve',
+    location: 'Oregon, USA',
+    region: Region.NorthAmerica,
+    description: 'Waterfall loops, misty boardwalks, and shuttle-served overlooks with ranger talks.',
+    coverImage: 'https://picsum.photos/seed/cascadingcliffs/900/600',
+    category: [Category.Nature, Category.Adventure],
+  },
+  {
+    id: 'spice-market',
+    name: 'Spice Market Harbor',
+    location: 'Zanzibar, Tanzania',
+    region: Region.Africa,
+    description: 'Sea-breeze old town with fair-trade spice shops, cycling lanes, and zero-waste kitchens.',
+    coverImage: 'https://picsum.photos/seed/spicemarket/900/600',
+    category: [Category.Cities, Category.Food, Category.Culture],
+  },
+  {
+    id: 'turtle-isles',
+    name: 'Pacific Turtle Isles',
+    location: 'Fiji',
+    region: Region.Oceania,
+    description: 'Sea turtle nesting beaches with mangrove walks, reef-safe snorkeling, and dark-sky nights.',
+    coverImage: 'https://picsum.photos/seed/turtleisles/900/600',
+    category: [Category.Beaches, Category.Nature],
+  },
+];
+
+export const destinations: Destination[] = baseDestinations.map((destination) => {
+  const destinationReviews = reviews.filter((review) => review.destinationId === destination.id);
+  const averageRating = calculateAverageRating(destinationReviews.map((review) => review.rating));
+  return {
+    ...destination,
+    reviewCount: destinationReviews.length,
+    averageRating,
+  };
+});
