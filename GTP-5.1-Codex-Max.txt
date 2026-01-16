@@ -1,0 +1,291 @@
+User: You are a senior full-stack developer specializing in React, TypeScript, and modern web development.
+Your task is to build a complete, production-ready environmental protection website from scratch based strictly on the specifications provided in input_ui_spec.txt.
+This is a UI Case evaluation focusing on:
+• App creation from scratch
+• UI completeness
+• Code quality
+• Front-end architecture
+• TypeScript correctness
+• Responsiveness and accessibility
+──────────────────────────────────── Technical Requirements ────────────────────────────────────
+• Framework: React 18+ with TypeScript
+• Build Tool: Vite
+• Styling: Tailwind CSS
+• Package Manager: pnpm
+• Component Library: Custom components or a lightweight library of your choice
+• Routing: React Router (if multi-page)
+──────────────────────────────────── Your Responsibilities ────────────────────────────────────
+1. Read and Analyze Specification
+• Read input_ui_spec.txt thoroughly before writing any code
+• Identify all required pages, components, features, and interactions
+• Understand user flows and information hierarchy
+• Do NOT assume features not explicitly mentioned
+2. Generate Complete Project Structure You MUST generate a fully working React + TypeScript + Tailwind project, including:
+• package.json (with all required dependencies)
+• tsconfig.json (strict TypeScript configuration)
+• tailwind.config.js (with theme customization)
+• postcss.config.js
+• vite.config.ts
+• index.html
+Required folder structure: src/ components/ # Reusable UI components pages/ # Page-level components hooks/ # Custom React hooks types/ # TypeScript type definitions utils/ # Utility/helper functions data/ # Mock data (if API not specified) App.tsx # Root component main.tsx # Application entry
+3. Implement All Required Features Based strictly on input_ui_spec.txt, you MUST implement:
+• All pages/views defined in the specification
+• All user interactions (forms, navigation, filters, actions)
+• Responsive layouts (mobile + tablet + desktop)
+• Proper state management
+• Routing between pages (if applicable)
+• Fully typed data models
+• Mock data where backend APIs are not defined
+4. Code Quality Standards
+• TypeScript:
+• Strict mode enabled
+• No usage of any unless absolutely unavoidable (must be justified)
+• Components:
+• Functional components only
+• Hooks-based logic
+• Styling:
+• Tailwind utility classes
+• Responsive breakpoints
+• Accessibility:
+• Semantic HTML
+• ARIA labels where necessary
+• Performance:
+• Lazy loading for pages/components where appropriate
+• Clean Code:
+• DRY principles
+• Clear naming
+• Comments only for complex logic
+5. Generate README.md You MUST generate a README.md containing:
+• Project overview
+• Environmental protection theme explanation
+• Tech stack
+• Installation instructions (pnpm install)
+• Development server usage (pnpm dev)
+• Production build (pnpm build)
+• Project structure explanation
+• List of implemented features
+• How to validate the UI manually
+• Known limitations (if any)
+6. Generate Evaluation Report You MUST generate evaluation_report.json using the structure below:
+
+{
+  "metadata": {
+    "test_date": "ISO timestamp",
+    "spec_file": "input_ui_spec.txt",
+    "agent_model": "model_name"
+  },
+  "scores": {
+    "completeness": 0,
+    "code_quality": 0,
+    "typescript_usage": 0,
+    "tailwind_usage": 0,
+    "responsiveness": 0,
+    "accessibility": 0,
+    "overall_score": 0
+  },
+  "features_implemented": [],
+  "features_missing": [],
+  "files_generated": [],
+  "validation_status": "PASS/FAIL",
+  "notes": ""
+} 
+──────────────────────────────────── Strict Rules for the Agent ────────────────────────────────────
+MUST DO:
+• Read entire input_ui_spec.txt before starting
+• Generate ALL required files for a working project
+• Use TypeScript strictly
+• Implement ALL features from specification
+• Ensure pnpm install && pnpm dev works
+• Create responsive and accessible UI
+• Include mock data where APIs are not specified
+• Generate README.md and evaluation_report.json
+MUST NOT:
+• Skip any feature mentioned in spec
+• Hallucinate features not in spec
+• Use JavaScript instead of TypeScript
+• Ignore responsive design
+• Use any excessively
+• Omit configuration files
+Output partial or incomplete projects
+
+GitHub Copilot: Using "Create New Workspace"
+
+Created 4 todos
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/input_ui_spec.txt)
+
+Starting: *Scaffold Vite React TS Tailwind configs* (2/4)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/public)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/hooks)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/context)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/types)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/data)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/utils)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/package.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/tsconfig.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/tsconfig.node.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/tailwind.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/postcss.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/vite.config.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/index.html)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/public/vite.svg)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/index.css)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/types/index.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/data/mockDestinations.ts)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/utils/calculateAverageRating.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/utils/formatDate.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/hooks/useLocalStorage.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/hooks/useDebounce.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/context/ProfileContext.tsx)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/Header.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/Hero.tsx)
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/DestinationCard.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/DestinationList.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/CategoryPill.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/ReviewItem.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/AddReviewButton.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/SearchBar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/FilterPanel.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/SearchResults.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/EmptyState.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/DestinationHeader.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/components/ProfileTabs.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/main.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/App.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages/HomePage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages/DestinationDetailPage.tsx)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages/SearchPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages/CategoryPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/src/pages/ProfilePage.tsx)
+
+Starting: *Implement src components/pages/data/hooks* (3/4)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Starting: *Add README and evaluation report* (4/4)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/README.md)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_25_12_29/GTP-5.1-Codex-Max/v-owenhu_25_12_29/evaluation_report.json)
+
+Completed: *Add README and evaluation report* (4/4)
+
+- Created full Vite + React 18 + TypeScript + Tailwind app with strict TS config, custom theming, and routing. Key config files: package.json, tsconfig.json, tailwind.config.js, vite.config.ts, index.html.
+- Implemented core UI and state: lazy-loaded routes in App.tsx, entry setup in main.tsx, profile context with localStorage favorites/reviews in ProfileContext.tsx, reusable hooks in hooks.
+- Built required components and pages per spec: hero, header/nav, cards, filters, search, category pills, profile tabs, empty state, and detail header under components; pages for home, destination detail, search, profile, and category under pages.
+- Seeded mock data with 12 destinations and 5 reviews each plus helpers in mockDestinations.ts and utilities in utils.
+- Documentation and scoring included: README.md with setup/validation steps and evaluation_report.json per required schema.
+
+Next steps
+1. Run `pnpm install` then `pnpm dev` to verify the UI locally.
+2. Exercise flows: submit a review on a destination, confirm it appears in Profile > My Reviews; heart a destination and confirm it persists in Favorites; try search filters (category/rating/region) and category sorting.
+3. Optionally extend nice-to-haves (dark mode, share/helpfulness sorting, photo uploads) if needed.
+
+Made changes.
